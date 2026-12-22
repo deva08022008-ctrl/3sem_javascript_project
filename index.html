@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MARKDOWN LIVE PREVIEWER</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="logo">M<span>D</span></span><span>MARKDOWN <b>LIVE PREVIEWER</b></span></a>
+  <div class="header-actions">
+    <span class="live"><i></i> LIVE</span>
+    <button class="button soft" id="themeBtn" type="button" title="Switch light and dark theme">☀ Light mode</button>
+    <button class="button soft" id="newBtn" type="button">New</button>
+    <button class="button soft" id="openBtn" type="button">Open .md</button>
+    <input id="fileInput" type="file" accept=".md,.markdown,.txt,text/plain" hidden>
+    <button class="button primary" id="downloadBtn" type="button">Download .md</button>
+  </div>
+</header>
+
+<main class="main">
+  <section class="hero">
+    <div class="eyebrow">WRITE · FORMAT · PREVIEW</div>
+    <h1>Your Markdown, <span>beautifully previewed.</span></h1>
+    <p>Write on the left and see the formatted result instantly on the right.</p>
+  </section>
+
+  <section class="workspace">
+    <div class="workspace-top">
+      <span id="documentName">▤ Untitled document</span>
+      <span id="stats">0 words · 0 characters</span>
+    </div>
+    <div class="toolbar" role="toolbar" aria-label="Markdown formatting shortcuts">
+      <div class="tool-group">
+        <button class="tool" data-action="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+        <button class="tool" data-action="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+        <button class="tool" data-action="strike" title="Strikethrough"><s>S</s></button>
+        <button class="tool" data-action="inlineCode" title="Inline code">&lt;/&gt;</button>
+      </div>
+      <span class="separator"></span>
+      <div class="tool-group">
+        <button class="tool" data-action="h1" title="Heading 1">H1</button>
+        <button class="tool" data-action="h2" title="Heading 2">H2</button>
+        <button class="tool" data-action="h3" title="Heading 3">H3</button>
+        <button class="tool" data-action="quote" title="Blockquote">❞</button>
+        <button class="tool" data-action="code" title="Code block">{ }</button>
+      </div>
+      <span class="separator"></span>
+      <div class="tool-group">
+        <button class="tool" data-action="ul" title="Bulleted list">• List</button>
+        <button class="tool" data-action="ol" title="Numbered list">1. List</button>
+        <button class="tool" data-action="task" title="Task list">☑ Task</button>
+        <button class="tool" data-action="link" title="Insert link">↗ Link</button>
+        <button class="tool" data-action="image" title="Insert image">▧ Image</button>
+        <button class="tool" data-action="table" title="Insert table">▦ Table</button>
+        <button class="tool" data-action="hr" title="Horizontal rule">―</button>
+      </div>
+      <span class="toolbar-spacer"></span>
+      <button class="tool" id="focusBtn" type="button" title="Show only the editor">Focus editor</button>
+    </div>
+
+    <div class="panes" id="panes">
+      <section class="pane editor-pane">
+        <div class="pane-heading"><span>MARKDOWN EDITOR</span><span id="cursorInfo">LINE 1 · COL 1</span></div>
+        <textarea id="editor" spellcheck="false" aria-label="Markdown editor"></textarea>
+        <div class="pane-footer"><span>TYPE MARKDOWN HERE</span><span>UTF-8</span></div>
+      </section>
+      <section class="pane preview-pane">
+        <div class="pane-heading"><span>LIVE PREVIEW</span><span class="live"><i></i> AUTO UPDATE</span></div>
+        <article id="preview" class="markdown-body" aria-live="polite"></article>
+        <div class="pane-footer"><span>RENDERED OUTPUT</span><button id="copyHtmlBtn" class="text-button" type="button">Copy HTML</button></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="shortcuts">
+    <div class="section-title"><div><div class="eyebrow">QUICK REFERENCE</div><h2>Editor shortcuts</h2></div><p>Use keyboard shortcuts or the toolbar buttons.</p></div>
+    <div class="shortcut-grid">
+      <div class="shortcut"><span>Bold</span><kbd>Ctrl</kbd><b>+</b><kbd>B</kbd></div>
+      <div class="shortcut"><span>Italic</span><kbd>Ctrl</kbd><b>+</b><kbd>I</kbd></div>
+      <div class="shortcut"><span>Insert indentation</span><kbd>Tab</kbd></div>
+      <div class="shortcut"><span>Heading 1</span><code># Heading</code></div>
+      <div class="shortcut"><span>Heading 2</span><code>## Heading</code></div>
+      <div class="shortcut"><span>Bulleted list</span><code>- Item</code></div>
+      <div class="shortcut"><span>Numbered list</span><code>1. Item</code></div>
+      <div class="shortcut"><span>Inline code</span><code>`code`</code></div>
+    </div>
+  </section>
+  <footer></footer>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
